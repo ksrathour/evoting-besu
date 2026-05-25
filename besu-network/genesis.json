@@ -1,0 +1,19 @@
+{
+  "config": {
+    "chainId": 1337,
+    "londonBlock": 0,
+    "zeroBaseFeePerGas": true
+  },
+  "nonce": "0x0",
+  "timestamp": "0x58ee40ba",
+  "extraData": "0x",
+  "gasLimit": "0x1fffffffffffff",
+  "difficulty": "0x1",
+  "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "alloc": {
+    "fe3b557e8fb62b89f4916b721be55ceb828dbd73": {
+      "balance": "0x446c3b15f9926687d2c40534f5b"
+    }
+  }
+}

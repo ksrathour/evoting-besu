@@ -1,0 +1,19 @@
+# Dependencies
+node_modules
+/.pnp
+.pnp.js
+
+# Testing and compilation artifacts
+artifacts
+cache
+coverage
+coverage.json
+typechain
+typechain-types
+
+# Local environment parameters and private testing keys
+.env
+election_keys.json
+
+# Hardhat local network state
+cache_hardhat

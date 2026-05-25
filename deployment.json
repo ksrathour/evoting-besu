@@ -1,0 +1,11 @@
+{
+  "Verifier": "0x6632F4E1B2f57BAf04f386B9Eabd32D40412886d",
+  "MockVerifier": "0x6632F4E1B2f57BAf04f386B9Eabd32D40412886d",
+  "ElectionManager": "0xbb289ACd2D934057a49B47563999Bc150D2Cb34E",
+  "BallotBox": "0x5798Cf2507399e4B45fb9D2fbB255299e0070294",
+  "candidates": [
+    "Alice",
+    "Bob",
+    "Carol"
+  ]
+}

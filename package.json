@@ -1,0 +1,23 @@
+{
+  "name": "evoting-besu",
+  "version": "1.0.0",
+  "description": "Privacy-preserving e-voting system on Hyperledger Besu with ZK proofs",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.js --network besu_local",
+    "node:besu": "docker-compose -f besu-network/docker-compose.yml up -d",
+    "node:stop": "docker-compose -f besu-network/docker-compose.yml down",
+    "vote": "hardhat run scripts/submitBallot.js --network besu_local",
+    "tally": "hardhat run scripts/tallyElection.js --network besu_local"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.20.0",
+    "dotenv": "^16.4.0"
+  },
+  "dependencies": {
+    "ethers": "^6.10.0",
+    "snarkjs": "^0.7.3"
+  }
+}

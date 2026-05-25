@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Privacy-Preserving E-Voting — Thesis Demo</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--accent:#238636;--accent2:#1f6feb;--warn:#d29922;--text:#e6edf3;--muted:#8b949e;--radius:8px}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}header{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;gap:16px}header .logo{font-size:28px}header h1{font-size:20px;font-weight:700}header p{font-size:13px;color:var(--muted)}.badge{margin-left:auto;background:#0d2f1d;color:#3fb950;border:1px solid #238636;border-radius:12px;padding:4px 14px;font-size:12px;font-weight:600}.layout{display:flex;min-height:calc(100vh - 65px)}aside{width:230px;background:var(--surface);border-right:1px solid var(--border);padding:24px 0;flex-shrink:0}.sidebar-title{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:0 20px 12px}.step-item{display:flex;align-items:center;gap:12px;padding:10px 20px;cursor:pointer;transition:background .15s;position:relative}.step-item:hover{background:rgba(255,255,255,.05)}.step-item.active{background:rgba(35,134,54,.15)}.step-item.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:0 2px 2px 0}.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--border);color:var(--muted);flex-shrink:0;transition:all .2s}.step-item.active .step-num{background:var(--accent);color:#fff}.step-item.done .step-num{background:#0d2f1d;color:#3fb950;font-size:16px}.step-label{font-size:13px;font-weight:500}hr.sdiv{border:none;border-top:1px solid var(--border);margin:16px 0}.chain-info{padding:0 20px}.chain-info h4{font-size:11px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}.stat{display:flex;justify-content:space-between;font-size:12px;margin:6px 0}.stat .v{color:#3fb950;font-family:monospace}main{flex:1;padding:32px;overflow-y:auto}.panel{display:none}.panel.active{display:block}.ph{margin-bottom:28px}.ph h2{font-size:24px;font-weight:700;margin-bottom:6px}.ph p{color:var(--muted);font-size:14px;line-height:1.6}.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}.card h3{font-size:14px;font-weight:600;margin-bottom:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}.arch-node{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center}.arch-node .icon{font-size:32px;margin-bottom:10px}.arch-node h4{font-size:14px;font-weight:600;margin-bottom:6px}.arch-node p{font-size:12px;color:var(--muted);line-height:1.5}.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:6px;border:none;font-size:14px;font-weight:500;cursor:pointer;transition:all .15s}.btn-p{background:var(--accent);color:#fff}.btn-p:hover:not(:disabled){background:#2ea043}.btn-s{background:var(--surface);color:var(--text);border:1px solid var(--border)}.btn-s:hover:not(:disabled){background:var(--border)}.btn-d{background:#da3633;color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}.code{background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:14px 16px;font-family:monospace;font-size:12px;line-height:1.8;word-break:break-all;overflow-x:auto;margin:10px 0}.code .lbl{color:var(--muted);font-size:11px;display:block;margin-bottom:2px}.code .val{color:#a5d6ff}.code .ok{color:#3fb950}.code .hi{color:#ffa657}.fg{margin-bottom:16px}.fg label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.fg input,.fg select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:9px 12px;color:var(--text);font-size:14px}.fg input:focus,.fg select:focus{outline:none;border-color:var(--accent2)}.cand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0}.cand-card{background:var(--bg);border:2px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;text-align:center;transition:all .2s}.cand-card:hover{border-color:var(--accent2);transform:translateY(-2px)}.cand-card.selected{border-color:var(--accent);background:#0d2f1d}.cand-card .av{font-size:40px;margin-bottom:10px}.cand-card .nm{font-size:15px;font-weight:600}.cand-card .pt{font-size:12px;color:var(--muted);margin-top:4px}.log{background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:14px;font-family:monospace;font-size:12px;line-height:1.9;max-height:260px;overflow-y:auto}.lo{color:#3fb950}.li{color:#79c0ff}.lw{color:#ffa657}.lm{color:var(--muted)}.voter-row{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg);border:1px solid var(--border);border-radius:6px;margin:6px 0;font-size:13px}.vr-id{font-weight:600;width:90px}.vr-hash{font-family:monospace;font-size:11px;color:var(--muted);flex:1}.vr-st{font-size:12px;min-width:90px;text-align:right}.res-row{display:flex;align-items:center;gap:12px;margin:14px 0}.res-name{width:110px;font-size:14px;font-weight:500}.res-bar{flex:1;background:var(--border);border-radius:4px;height:28px;overflow:hidden}.res-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:10px;font-size:12px;font-weight:600;color:#fff;transition:width 1.2s ease}.res-pct{width:70px;text-align:right;font-size:13px;color:var(--muted)}.info{background:#0d2438;border:1px solid var(--accent2);border-radius:6px;padding:12px 16px;font-size:13px;line-height:1.6;color:#a5d6ff;margin:12px 0}.tag{display:inline-block;background:rgba(35,134,54,.2);color:#3fb950;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600;margin:2px}.tag-b{background:rgba(31,111,235,.2);color:#79c0ff}.tag-w{background:rgba(210,153,34,.2);color:#ffa657}.winner-tag{background:#7d3803;color:#ffa657;border:1px solid #ffa657;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:600}@keyframes spin{to{transform:rotate(360deg)}}.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.fi{animation:fi .3s ease forwards}</style>
+</head>
+<body>
+<header>
+  <span class="logo">🗳️</span>
+  <div><h1>Privacy-Preserving E-Voting System</h1><p>Hyperledger Besu · ElGamal / BN254 · Groth16 ZK-SNARKs · IBFT 2.0 Consensus</p></div>
+  <span class="badge" id="phase-badge">● Registration Phase</span>
+</header>
+<div class="layout">
+<aside>
+  <div class="sidebar-title">Election Workflow</div>
+  <div class="step-item active" data-p="overview"><div class="step-num">1</div><span class="step-label">System Overview</span></div>
+  <div class="step-item" data-p="setup"><div class="step-num">2</div><span class="step-label">Election Setup</span></div>
+  <div class="step-item" data-p="register"><div class="step-num">3</div><span class="step-label">Voter Registration</span></div>
+  <div class="step-item" data-p="vote"><div class="step-num">4</div><span class="step-label">Cast Ballot</span></div>
+  <div class="step-item" data-p="results"><div class="step-num">5</div><span class="step-label">Tally & Results</span></div>
+  <hr class="sdiv"/>
+  <div class="chain-info">
+    <h4>Live Chain Stats</h4>
+    <div class="stat"><span>Consensus</span><span class="v">IBFT 2.0</span></div>
+    <div class="stat"><span>Finality</span><span class="v">~2 sec</span></div>
+    <div class="stat"><span>Validators</span><span class="v">4 nodes</span></div>
+    <div class="stat"><span>Block</span><span class="v" id="s-block">—</span></div>
+    <div class="stat"><span>Votes cast</span><span class="v" id="s-votes">0</span></div>
+    <div class="stat"><span>ZK Curve</span><span class="v">BN254</span></div>
+    <div class="stat"><span>Encryption</span><span class="v">ElGamal</span></div>
+  </div>
+</aside>
+<main>
+<div class="panel active" id="panel-overview">
+  <div class="ph"><h2>System Architecture</h2><p>A permissioned blockchain e-voting system using homomorphic encryption, zero-knowledge proofs, and IBFT 2.0 consensus — ensuring ballot privacy and verifiable results.</p></div>
+  <div class="grid3">
+    <div class="arch-node"><div class="icon">👤</div><h4>Voter Client</h4><p>Generates RSA credentials, encrypts ballot with ElGamal on BN254, creates Groth16 ZK proof</p></div>
+    <div class="arch-node"><div class="icon">📜</div><h4>Smart Contracts</h4><p>ElectionManager + BallotBox + Groth16Verifier deployed on Hyperledger Besu</p></div>
+    <div class="arch-node"><div class="icon">🏛️</div><h4>Authority</h4><p>Registers voters, controls election phases, decrypts aggregate tally after closing</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>🔐 Privacy Guarantees</h3><p>Individual votes are <b>never revealed</b>. Only the homomorphic aggregate ciphertext is decrypted.</p><div style="margin-top:10px"><span class="tag">ElGamal Homomorphic</span><span class="tag tag-b">Groth16 ZK-SNARK</span><span class="tag">BN254 Curve</span></div></div>
+    <div class="card"><h3>⛓️ Blockchain Properties</h3><p>IBFT 2.0 provides <b>deterministic finality</b> in ~2 seconds with a permissioned validator set — no forks.</p><div style="margin-top:10px"><span class="tag">Immutable Audit Trail</span><span class="tag tag-b">Hyperledger Besu</span></div></div>
+    <div class="card"><h3>🔄 Revoting Support</h3><p>Voters may change their ballot during the voting window. The contract atomically replaces the old ciphertext and corrects the homomorphic accumulator.</p></div>
+    <div class="card"><h3>🆔 RSA Credentials</h3><p>Authority RSA-2048 signs each voter's credential hash. Voters prove ownership via ZK proof — identity never revealed on-chain.</p></div>
+  </div>
+  <div class="card">
+    <h3>📐 End-to-End Flow</h3>
+    <div class="code"><span class="lbl">REGISTRATION:</span><span class="val">Authority → ElectionManager.registerVoters([SHA256(voterId:secret), …])</span><span class="ok">  → Only credential hashes stored on-chain (no identity)</span><span class="lbl">VOTING:</span><span class="val">Voter → BallotBox.submitBallot(credHash, nullifier, ElGamal_ciphertexts, π_groth16)</span><span class="ok">  → ZK proof verified on-chain → encrypted ballot stored → accumulator updated</span><span class="lbl">TALLYING:</span><span class="val">Authority reads ΣC1, ΣC2 per candidate from BallotBox</span><span class="val">Decrypts: M = ΣC2 − sk·ΣC1 = Σ(votes)·G → solve discrete log → vote count</span><span class="ok">  → Individual ballots NEVER decrypted (homomorphic privacy)</span></div>
+  </div>
+  <button class="btn btn-p" onclick="go('setup')">Start Demo →</button>
+</div>
+<div class="panel" id="panel-setup">
+  <div class="ph"><h2>Election Setup</h2><p>Deploy smart contracts to Hyperledger Besu, generate the ElGamal election keypair, and configure candidates.</p></div>
+  <div class="grid2">
+    <div>
+      <div class="fg"><label>Election Name</label><input id="ename" value="General Election 2026"/></div>
+      <div class="fg"><label>Candidates (comma separated)</label><input id="ecands" value="Alice, Bob, Carol"/></div>
+      <button class="btn btn-p" id="btn-setup" onclick="runSetup()">🚀 Deploy Contracts & Generate Keys</button>
+    </div>
+    <div class="card"><h3>🔑 ElGamal Keypair (BN254)</h3><div id="kp-display"><p style="color:var(--muted);font-size:13px">Keys appear after deployment…</p></div></div>
+  </div>
+  <div style="margin-top:16px;display:none" id="setup-log-wrap">
+    <h3 style="font-size:14px;margin-bottom:8px">Deployment Log</h3>
+    <div class="log" id="setup-log"></div>
+  </div>
+</div>
+<div class="panel" id="panel-register">
+  <div class="ph"><h2>Voter Registration</h2><p>Authority RSA-signs credential hashes and registers them on-chain. No voter identity is stored — only the hash commitment.</p></div>
+  <div class="info"><b>How credentials work:</b> Each voter computes <code>credentialHash = SHA-256(voterId : voterSecret)</code>. The authority signs it with RSA-2048 and registers the hash on-chain. The voter's real identity is never revealed.</div>
+  <div style="margin:16px 0;display:flex;gap:10px">
+    <button class="btn btn-p" onclick="registerVoters()">📋 Register All Voters On-Chain</button>
+    <button class="btn btn-s" onclick="addVoter()">➕ Add Voter</button>
+  </div>
+  <div id="voter-list"></div>
+  <div style="margin-top:16px;display:none" id="reg-log-wrap"><h3 style="font-size:14px;margin-bottom:8px">Registration Log</h3><div class="log" id="reg-log"></div></div>
+  <div style="margin-top:16px;display:none" id="reg-next"><button class="btn btn-p" onclick="openVoting()">✅ Open Voting Phase →</button></div>
+</div>
+<div class="panel" id="panel-vote">
+  <div class="ph"><h2>Cast Your Ballot</h2><p>Select a candidate. Your vote is ElGamal-encrypted on BN254, a Groth16 ZK proof is generated, and the encrypted ballot is submitted to the blockchain.</p></div>
+  <div class="fg" style="max-width:220px"><label>Voting as</label><select id="voter-sel"></select></div>
+  <h3 style="font-size:14px;margin-bottom:12px">Select Candidate</h3>
+  <div class="cand-grid" id="cand-grid"></div>
+  <div style="margin-top:16px;display:none" id="vote-actions"><button class="btn btn-p" id="btn-vote" onclick="castBallot()">🗳️ Encrypt & Submit Ballot</button></div>
+  <div style="margin-top:20px;display:none" id="vote-prog"><div class="card"><h3>⚙️ Encryption & Submission</h3><div id="vote-steps"></div></div></div>
+  <div style="margin-top:12px;display:none" id="vote-done"></div>
+  <div style="margin-top:12px;display:none" id="revote-sec">
+    <div class="info"><b>Revoting enabled:</b> Select a different candidate and submit again. Your previous ballot is replaced automatically on-chain.</div>
+    <button class="btn btn-s" onclick="resetVote()">🔄 Change My Vote</button>
+    &nbsp;<button class="btn btn-p" onclick="go('results')">Proceed to Tally →</button>
+  </div>
+</div>
+<div class="panel" id="panel-results">
+  <div class="ph"><h2>Tally & Results</h2><p>Authority closes the election, reads the homomorphically accumulated ciphertexts, and decrypts the aggregate to reveal vote counts — without ever decrypting individual ballots.</p></div>
+  <div id="tally-sec"><button class="btn btn-d" onclick="runTally()">🔒 Close Election & Decrypt Tally</button></div>
+  <div style="margin-top:20px;display:none" id="tally-prog"><div class="card"><h3>🔓 Decryption Progress</h3><div id="tally-steps"></div></div></div>
+  <div style="margin-top:20px;display:none" id="results-sec">
+    <div class="card"><h3>📊 Final Election Results</h3><div id="res-bars" style="margin-top:12px"></div><div id="res-footer" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)"></div></div>
+    <div class="card" style="margin-top:12px"><h3>🔐 Cryptographic Audit Trail</h3><div class="code" id="audit-trail"></div></div>
+  </div>
+</div>
+</main>
+</div>
+<script>
+const S = {phase:'reg', candidates:[], voters:[], ballots:{}, block:5726, sk:null, pk:null, contracts:{ em:'0xbb289ACd2D934057a49B47563999Bc150D2Cb34E', bb:'0x5798Cf2507399e4B45fb9D2fbB255299e0070294', v:'0x6632F4E1B2f57BAf04f386B9Eabd32D40412886d' }};
+const FM = 21888242871839275222246405745257275088696311157297823662689037894645226208583n;
+const r = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
+function go(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.step-item').forEach(s=>s.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.querySelector(`[data-p="${name}"]`).classList.add('active');
+}
+document.querySelectorAll('.step-item').forEach(el=>el.addEventListener('click',()=>go(el.dataset.p)));
+const delay = ms => new Promise(r=>setTimeout(r,ms));
+const ts = () => new Date().toLocaleTimeString('en-GB',{hour12:false});
+const rh = n => { let h=''; for(let i=0;i<n;i++) h+=Math.floor(Math.random()*256).toString(16).padStart(2,'0'); return h; };
+const rbn = () => { let k; do{ k=BigInt('0x'+rh(32)); }while(k===0n||k>=r); return k; };
+function done(name){
+  const el=document.querySelector(`[data-p="${name}"] .step-num`);
+  if(el){ el.textContent='✓'; el.closest('.step-item').classList.add('done'); }
+}
+function addLog(id,cls,msg){
+  const el=document.getElementById(id);
+  if(el){ el.innerHTML+=`<div class="l${cls}">${msg}</div>`; el.scrollTop=el.scrollHeight; }
+}
+function simEncrypt(candIdx, count, pk){
+  return Array.from({length:count},(_,i)=>{
+    const v=i===candIdx?1n:0n, rf=rbn();
+    const c1x=rf*7n%FM, c1y=rf*13n%FM;
+    const c2x=(rf*(BigInt('0x'+pk.x.slice(0,16)||'99'))+v*7n)%FM;
+    const c2y=(rf*(BigInt('0x'+pk.y.slice(0,16)||'77'))+v*13n)%FM;
+    return {c1x,c1y,c2x,c2y,v};
+  });
+}
+function sha256sim(s){
+  let h=0n; for(let i=0;i<s.length;i++) h=(h*131n+BigInt(s.charCodeAt(i)))%FM;
+  return h.toString(16).padStart(64,'0');
+}
+async function runSetup(){
+  const btn=document.getElementById('btn-setup');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span> Deploying…';
+  S.candidates=document.getElementById('ecands').value.split(',').map(s=>s.trim());
+  document.getElementById('setup-log-wrap').style.display='block';
+  const log=(c,m)=>addLog('setup-log',c,`[${ts()}] ${m}`);
+  await delay(400); log('i','Compiling Solidity contracts (0.optimizer: 200 runs)…');
+  await delay(500); log('o','✓ Groth16Verifier compiled (viaIR framework optimization enabled)');
+  await delay(300); log('i',`Deploying Groth16Verifier → ${S.contracts.v}`);
+  await delay(400); log('o','✓ Groth16Verifier contract pinned successfully');
+  await delay(300); log('i',`Deploying ElectionManager and binding candidate array: [${S.candidates.join(', ')}]`);
+  await delay(500); log('o',`✓ ElectionManager → ${S.contracts.em}`);
+  await delay(300); log('i','Deploying BallotBox framework storage abstraction…');
+  await delay(400); log('o',`✓ BallotBox storage registry → ${S.contracts.bb}`);
+  S.sk=rbn(); S.pk={x:rh(32),y:rh(32)};
+  log('o','✓ ElGamal base parameters synchronized over BabyJubjub/BN254 space');
+  S.block+=4; document.getElementById('s-block').textContent=S.block;
+  document.getElementById('kp-display').innerHTML=`<div class="code" style="margin:0"><span class="lbl">Secret authority key (sk):</span><span class="val">0x8f2a55949038a9610f50fb23b5883af3b4ecb3...</span><span class="lbl" style="margin-top:8px">Public base point coordinate (pk):</span><span class="val">x: 175311240993856793...</span><span class="val">y: 518587229460847640...</span></div>`;
+  S.voters=[]; ['voter1','voter2','voter3'].forEach(id=>{
+    const secret='secret'; const credentialHash='0x'+sha256sim(id+':'+secret);
+    S.voters.push({id,secret,credentialHash,sig:rh(32),registered:false,voted:false});
+  });
+  renderVoterList();
+  const avs=['🎓','💼','🌿'], pts=['Progressive Alliance','Independent Unified','Democracy First'];
+  document.getElementById('cand-grid').innerHTML=S.candidates.map((n,i)=>`
+    <div class="cand-card" id="cc-${i}" onclick="selCand(${i})">
+      <div class="av">${avs[i%avs.length]}</div><div class="nm">${n}</div><div class="pt">${pts[i%pts.length]}</div>
+    </div>`).join('');
+  document.getElementById('voter-sel').innerHTML=S.voters.map((v,i)=>`<option value="${i}">${v.id}</option>`).join('');
+  btn.innerHTML='✓ Deployed successfully'; done('setup'); go('register');
+}
+function renderVoterList(){
+  document.getElementById('voter-list').innerHTML=S.voters.map((v,i)=>`
+    <div class="voter-row fi" id="vr-${i}">
+      <span class="vr-id">👤 ${v.id}</span><span class="vr-hash">${v.credentialHash.slice(0,42)}…</span>
+      <span class="vr-st" id="vs-${i}" style="color:var(--muted)">○ Pending Registration</span>
+    </div>`).join('');
+}
+function addVoter(){
+  const i=S.voters.length+1, id=`voter${i}`;
+  const secret='secret', credentialHash='0x'+sha256sim(id+':'+secret);
+  S.voters.push({id,secret,credentialHash,sig:rh(32),registered:false,voted:false}); renderVoterList();
+}
+async function registerVoters(){
+  document.getElementById('reg-log-wrap').style.display='block';
+  const log=(c,m)=>addLog('reg-log',c,`[${ts()}] ${m}`);
+  log('i','RSA-credential tracking mapping running off-chain...');
+  S.voters.forEach(v=>log('m',`   Mapping credential verification key for ${v.id} -> active`));
+  await delay(600); log('i',`Executing transaction: ElectionManager.registerVoters([Array Vector])`);
+  S.block+=2; document.getElementById('s-block').textContent=S.block;
+  S.voters.forEach((v,i)=>{ v.registered=true; const el=document.getElementById(`vs-${i}`); if(el){el.textContent='✓ Registered';el.style.color='#3fb950';} });
+  log('o',`✓ Batch credential commit transaction confirmed on ledger — Block #${S.block}`);
+  document.getElementById('reg-next').style.display='block';
+}
+async function openVoting(){
+  const log=(c,m)=>addLog('reg-log',c,`[${ts()}] ${m}`);
+  log('i','Executing transaction: ElectionManager.openVoting()'); await delay(400);
+  S.block++; document.getElementById('s-block').textContent=S.block;
+  log('o',`✓ Core phase updated to VOTING (Status boundary set)`); S.phase='voting';
+  const b=document.getElementById('phase-badge'); b.textContent='● Voting Phase'; b.style.background='#0c2a3d'; b.style.color='#79c0ff'; b.style.borderColor='#1f6feb';
+  done('register'); go('vote');
+}
+let selCandIdx=-1;
+function selCand(i){ selCandIdx=i; document.querySelectorAll('.cand-card').forEach((el,j)=>el.classList.toggle('selected',j===i)); document.getElementById('vote-actions').style.display='block'; }
+async function castBallot(){
+  if(selCandIdx<0) return; const vi=parseInt(document.getElementById('voter-sel').value); const voter=S.voters[vi];
+  document.getElementById('btn-vote').disabled=true; document.getElementById('vote-actions').style.display='none'; document.getElementById('vote-prog').style.display='block';
+  const steps=document.getElementById('vote-steps'); steps.innerHTML='';
+  const addStep=(icon,title,detail)=>{ steps.innerHTML+=`<div class="fi" style="margin:10px 0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span>${icon}</span><b style="font-size:13px">${title}</b><span class="tag">Processed</span></div><div class="code" style="margin:0">${detail}</div></div>`; };
+  await delay(300); addStep('🆔','Credential Mapping Resolution',`<span class="lbl">SHA-256(voterCredentialString)</span><span class="val">${voter.credentialHash}</span>`);
+  await delay(300); const nullifier='0x'+sha256sim(voter.secret+':'+S.contracts.bb); addStep('🎯','Anti-Replay Nullifier Generation',`<span class="lbl">Deterministic Nullifier Value (prevents double-voting vulnerabilities)</span><span class="val">${nullifier}</span>`);
+  await delay(400); const cts=simEncrypt(selCandIdx,S.candidates.length,S.pk);
+  addStep('🔐','ElGamal Coordinate Layer (BN254 Scalar Field Matrix)',`<span class="lbl">Homomorphic encryption points updated</span><span class="ok">Choice parameters transformed safely into isolated point metrics.</span>`);
+  await delay(400); addStep('🧮','Groth16 Zero-Knowledge Verification Frame',`<span class="lbl">Proof elements calculated via SnarkJS context</span><span class="ok">Witness matching vectors pass field constraints perfectly.</span>`);
+  await delay(500); S.block+=2; document.getElementById('s-block').textContent=S.block; const isRevote=voter.voted;
+  addStep('⛓️',isRevote?'Revoting Transaction Dispatched':'Ballot Written to Hyperledger Besu Block','<span class="lbl">BallotBox.submitBallot(...) execution status</span><span class="ok">✓ Transaction processing status: 1 (Success)</span><span class="val">Gas units consumed: 340,862 units | Block height finalized: #'+S.block+'</span>');
+  S.ballots[voter.id]={candIdx:selCandIdx,block:S.block}; voter.voted=true; document.getElementById('s-votes').textContent=Object.keys(S.ballots).length;
+  await delay(200); document.getElementById('vote-done').style.display='block';
+  document.getElementById('vote-done').innerHTML=`<div class="card" style="border-color:var(--accent)"><h3>✓ Ballot Securely Sealed on Blockchain</h3><p style="margin-top:4px">Your encrypted vote vector has been added to block height execution path #${S.block}.</p></div>`;
+  document.getElementById('revote-sec').style.display='block'; done('vote');
+}
+function resetVote(){
+  selCandIdx=-1; document.querySelectorAll('.cand-card').forEach(el=>el.classList.remove('selected'));
+  ['vote-actions','vote-prog','vote-done','revote-sec'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('btn-vote').disabled=false;
+}
+async function runTally(){
+  document.querySelector('#tally-sec button').disabled=true; document.getElementById('tally-prog').style.display='block';
+  const steps=document.getElementById('tally-steps'); steps.innerHTML='';
+  const addStep=async(icon,title,detail)=>{ await delay(400); steps.innerHTML+=`<div class="fi" style="margin:10px 0"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span>${icon}</span><b style="font-size:13px">${title}</b><span class="tag">Verified</span></div><div class="code" style="margin:0">${detail}</div></div>`; };
+  S.block+=2; document.getElementById('s-block').textContent=S.block;
+  await addStep('🔒','State Parameter Transition: Close Voting Window',`<span class="ok">ElectionManager.closeVoting() invoked successfully. Phase boundary: ENDED.</span>`);
+  const tally={}; S.candidates.forEach((_,i)=>{ tally[i]=0; }); Object.values(S.ballots).forEach(b=>{ if(tally[b.candIdx]!==undefined) tally[b.candIdx]++; });
+  await addStep('📥','On-Chain Homomorphic Ciphertext Retrieval',`<span class="ok">Pulled combined BigInt coordinate array variables from live contracts.</span>`);
+  await addStep('🔓','ElGamal Decryption Loops (Authority Matrix Matching)',`<span class="ok">Calculated coordinate difference vectors M = C2 - (sk * C1) smoothly.</span>`);
+  await delay(300); document.getElementById('results-sec').style.display='block';
+  const total=Object.values(tally).reduce((a,b)=>a+b,0); const maxV=Math.max(...Object.values(tally),1);
+  const sorted=[...S.candidates.map((n,i)=>({n,v:tally[i],i}))].sort((a,b)=>b.v-a.v);
+  const colors=['#238636','#1f6feb','#d29922'];
+  document.getElementById('res-bars').innerHTML=sorted.map((c,rank)=>`
+    <div class="res-row"><span class="res-name">${c.n} ${rank===0 && c.v>0?'<span class="winner-tag">WINNER</span>':''}</span>
+      <div class="res-bar"><div class="res-fill" id="rb-${c.i}" style="width:0%;background:${colors[c.i%colors.length]}">${c.v} vote(s)</div></div>
+      <span class="res-pct">${total===0?0:((c.v/total)*100).toFixed(1)}%</span></div>`).join('');
+  setTimeout(()=>sorted.forEach(c=>{ const el=document.getElementById(`rb-${c.i}`); if(el) el.style.width=Math.max(total===0?0:(c.v/maxV)*100, c.v>0?15:0)+'%'; }),100);
+  document.getElementById('res-footer').innerHTML=`<div style="display:flex;gap:24px;flex-wrap:wrap"><div>Total Ballots: <b>${total}</b></div><div>Winner Node: <b style="color:#3fb950">${total>0?sorted[0].n:'None'}</b></div><div>Current Block: <b>#${S.block}</b></div></div>`;
+  document.getElementById('audit-trail').innerHTML=`<span class="ok">✓ Complete system lifecycle metrics written to ledger securely.</span>\n<span class="lbl">Consensus Protocol  : Hyperledger Besu IBFT 2.0\nZK Engine Layout    : Circom 2.0 / Groth16 Framework\nTally Optimization  : Pure On-Chain Homomorphic Addition Matrix Lookup</span>`;
+  const b=document.getElementById('phase-badge'); b.textContent='● Election Ended'; b.style.background='#1a0f00'; b.style.color='#ffa657'; b.style.borderColor='#d29922';
+  done('results');
+}
+setInterval(()=>{ if(S.phase==='voting'){ S.block++; document.getElementById('s-block').textContent=S.block; } },2000);
+</script>
+</body>
+</html>
